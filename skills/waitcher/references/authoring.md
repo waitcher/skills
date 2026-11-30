@@ -8,7 +8,7 @@ Read when writing or changing a test, choosing a monitor type, or running it loc
 - `certificate`: TLS expiry and chain. No script.
 - `heartbeat`: a job reports start and success; Waitcher alerts when it does not.
 - `tcp`: a public `HOST:PORT` accepts connections (database, mail, SSH); optional `tcp.banner` the server must send first. No script.
-- `dns`: a name's `A`, `AAAA`, `CNAME`, `MX` or `TXT` records hold `dns.expected` (`match`: `includes` or `exact`), asked of public resolvers. In `waitcher.json` a `dns` entry without `target` checks the `baseUrl` host. Details: https://waitcher.dev/docs/network.md.
+- `dns`: a name's `A`, `AAAA`, `CNAME`, `MX` or `TXT` records hold `dns.expected` (`match`: `includes` or `exact`), asked of public resolvers when hosted; `run local` asks the OS resolver for `A` and `AAAA` (hosts file and local resolvers included) and the machine's DNS servers for the others. In `waitcher.json` a `dns` entry without `target` checks the `baseUrl` host. Details: https://waitcher.dev/docs/network.md.
 - `mcp`: a remote MCP server (Streamable HTTP). Lists tools and checks `mcp.expectTools`; an optional `mcp.toolCall` calls one side-effect-free tool with fixed arguments and JSON-pointer `assertions` on its result. No script. `run local --file mcp.json` runs it without an account; its `mcp-report.json` lists the tool names and `mcp-tool-result.json` holds the called tool's answer, so read both before writing `expectTools` and assertions. Personal tool calls need verified `httpAuth` and a 30-minute interval; listing tools needs neither. Never pick a tool that writes data. Details: https://waitcher.dev/docs/mcp.md.
 - `api`: a script with several requests and an invariant between them.
 - `browser`: a script that walks a user journey in Chromium.
@@ -31,7 +31,7 @@ waitcher config validate --env production --verify
 waitcher config validate --env production --verify --key checkout
 ```
 
-Exit 4 with `VERIFY_FAILED` names the failing assertion and the run directory to read. `run local --file` takes a single monitor manifest, not `waitcher.json`.
+Exit 4 with `VERIFY_FAILED` names the failing assertion and the run directory to read. `--verify` also runs http, certificate, tcp, dns and mcp entries; `notVerified` names visual and heartbeat entries, which run only hosted. `run local --file` takes a single monitor manifest, not `waitcher.json`.
 
 ## Browser journey
 
@@ -117,6 +117,6 @@ waitcher monitor apply --file monitor.json
 waitcher monitor get --id MONITOR_ID
 ```
 
-Keep the monitor paused unless the user requested scheduled execution; applying does not run it. For an authorized single hosted run use `run start --id MONITOR_ID --wait`, then `run status`, `run trace --id RUN_ID` (steps, failed assertion, screenshots, fetch calls) and `artifact get` for evidence. Hosted scripts run under the server's execution policy and can differ from a local run.
+Keep the monitor paused unless the user requested scheduled execution; applying does not run it. `monitor apply` prints the same `next` as `deploy apply`: run it once, resume it when the user agrees, a heartbeat's credential and test event, who is notified, and the `--id ID --expected-revision N` for later edits (without `--id`, apply creates another monitor). `heartbeat credential` prints the test event to send while paused. For an authorized single hosted run use `run start --id MONITOR_ID --wait`, then `run status`, `run trace --id RUN_ID` (steps, failed assertion, screenshots, fetch calls) and `artifact get` for evidence. Hosted scripts run under the server's execution policy and can differ from a local run.
 
-Edits are complete replacements: `monitor export`, change the file, then `monitor apply --file FILE --id ID --expected-revision N` with the revision from get or export. Use a stable `--request-key` to recover one uncertain create or run; never change the payload under that key or repeat a possibly executed action. Report the exact monitor and run IDs, local evidence path, observed outcome and any difference between local and hosted results.
+Edits are complete replacements: `monitor export`, change the file, then `monitor apply --file FILE --id ID --expected-revision N` with the revision from get or export. Use a stable `--request-key` to recover one uncertain create or run; never change the payload under that key or repeat a possibly executed action. A recovered answer carries `replayed: true`: nothing new happened, so read the current state. `requestKeyStored: false` (`Idempotency-Stored: false` in the API) means the server ran the request but could not store its key (the answer was too large, or this person's or token's recovery records are full), so the same key would act again: read the current state instead of repeating it. Keys belong to the person or token that sent them; a key another one in the workspace used is refused with `CONFLICT`, so use a new key. `run start --wait` ends with `wait_timeout` or `wait_interrupted` (a failed read, Ctrl-C) and the run `id` when it stops early; the run continues, so follow it with `run wait --id RUN_ID`. Report the exact monitor and run IDs, local evidence path, observed outcome and any difference between local and hosted results.
