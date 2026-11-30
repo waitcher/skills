@@ -46,7 +46,7 @@ Read when the user keeps monitors in a repository with `waitcher.json`. The core
 - A smoke run that lost coverage (a probe, runner or queue reason in `coverage`) is `unknown`, exits 1 and opens no incident: it says nothing about the target; follow its `next`: a transient reason is run again (`run start --id MONITOR_ID --wait`), a configuration or budget reason is fixed first (`waitcher explain` its coverage reason, `rerunNow`); `run wait` and `run start --wait` report such a run as `outcome: "unknown"` the same way.
 - Ctrl-C during `deploy apply` leaves its outcome unknown: the error's `next` is `deploy plan` for the same environment, which shows whether it was applied ("Nothing to apply").
 - `secret set` refuses an environment at a local address and an empty value before any request: local runs read `CHECK_*` values from the shell. A team member cannot set secrets; the plan's `next` names the secrets for an owner or admin to set.
-- Heartbeats: after apply, create the credential (`heartbeat credential`), install it in the job and send a test event while the monitor is paused; paused events are recorded as tests (`test_running`, `test_passed`, `test_failed`) and start no timing. `heartbeat status` shows `state` and `nextExpectedAt: null` while paused. Then `monitor resume`.
+- Heartbeats: after apply, create the credential (`heartbeat credential`), install it in the job and send a test event while the monitor is paused; paused events are recorded as tests (`test_running`, `test_passed`, `test_failed`) and start no timing; the 20 newest test runs are kept, and an event for an older test `runId` is refused with a 409 saying it was not recorded, so give every run a new `runId`. `heartbeat status` shows `state` and `nextExpectedAt: null` while paused. Then `monitor resume`.
 
 ## Secrets
 
@@ -69,7 +69,7 @@ When a plan warns `ADOPTION_CANDIDATE`, an existing unmanaged monitor looks like
 
 ## Rollback
 
-`waitcher deploy list --project-id ID` shows deploys; `restorable:true` marks the latest 10 per environment. `waitcher deploy rollback --id DEPLOY_ID --dry-run` shows the plan, then run it with `--based-on`. Secrets are not rolled back. Tell the user to revert the repository too, or the next apply reintroduces the change.
+`waitcher deploy list --project-id ID` shows deploys; `restorable:true` marks the latest 10 per environment. `waitcher deploy rollback --id DEPLOY_ID --dry-run` shows the plan, then run it with `--based-on`. Secrets are not rolled back. A rollback targets the deploy's project and environment by ID, even after a rename. A plan with `PROJECT_RENAMED` means `project` in waitcher.json is the old name of a renamed project: ask the user before changing it to the new name the message gives, then plan again; never work around it with a new project name. Tell the user to revert the repository too, or the next apply reintroduces the change.
 
 ## CI
 
