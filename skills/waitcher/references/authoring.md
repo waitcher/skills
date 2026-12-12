@@ -16,6 +16,12 @@ Read when writing or changing a test, choosing a monitor type, or running it loc
 
 `waitcher monitor init --type TYPE --file x.json` writes a paused example of every type; `api` and `browser` also write `x.e2e.ts`. Keep scripts focused on the requested behavior and use controlled test identities for actions that change state.
 
+## Push a number (CLI 0.2.45)
+
+For cost, volume or another numeric signal, start with `waitcher monitor init --type heartbeat --template metric --file metric.json`. Use the same `heartbeat.metric` rules on a heartbeat entry in waitcher.json. Agree on the unit, interval, bounds and historical comparisons. Keep access to the data source inside the collector. Never substitute zero for unavailable data.
+
+Issue the heartbeat credential into a private file and test while paused with `waitcher metric push --token-file PRIVATE_FILE --run-id UUID --value NUMBER --unit UNIT`. Persist one UUID per observation across retries. Skip job start and completion events. Read `waitcher metric status --id ID`, check routing and get approval before resuming the monitor or scheduling the collector.
+
 ## Scripts in waitcher.json
 
 In a repository, a script monitor is an entry with `entry` pointing at its test file; one test serves every environment because it reads the base URL at run time.
