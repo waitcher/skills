@@ -54,6 +54,8 @@ For CI, `waitcher ci init` writes a workflow that plans on pull requests and app
 ## References
 
 - [authoring](references/authoring.md): choosing a type, writing API and browser tests, local runs and evidence, single-monitor apply.
+- For Python, AWS, GCP, Azure or Kubernetes (0.2.48), run `waitcher runtime images`. Choose an available ID and run `waitcher monitor init --template ID --file probe.monitor.json --target URL`. Keep `settings.image` in the API monitor. See [deploy](references/deploy.md) for npm and pip. For a custom Dockerfile or private endpoint see [customer collectors](references/customer-collector.md).
+- [cloud usage](references/cloud-usage.md): hosted Cloudflare usage and AWS, Google Cloud and Azure cost monitors from `monitor init --template cloudflare-usage|aws-cost|gcp-cost|azure-cost` (CLI 0.2.48), credentials as secrets, error codes and limits.
 - [deploy](references/deploy.md): waitcher.json details, secrets, adoption, rollback, CI.
 - [diagnosis](references/diagnosis.md): run diagnosis and reproduction.
 - [optional capabilities](references/optional-capabilities.md): visual baselines, browser identities, verified HTTP credentials, invocation budgets, agent checks, public status pages, team workspaces.
