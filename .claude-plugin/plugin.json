@@ -1,0 +1,7 @@
+{
+  "name": "waitcher",
+  "description": "Set up and maintain Waitcher monitoring from a repository: waitcher.json, local verification, reviewed deploys and evidence-based diagnosis through the waitcher CLI.",
+  "author": { "name": "Waitcher" },
+  "homepage": "https://waitcher.dev/",
+  "skills": "./skills/"
+}

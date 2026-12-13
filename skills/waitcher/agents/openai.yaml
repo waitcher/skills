@@ -1,4 +1,4 @@
 interface:
   display_name: "Waitcher"
-  short_description: "Deploy monitoring from a repository and inspect evidence"
-  default_prompt: "Use the $waitcher skill to set up monitoring for this repository: pick the critical journeys, try them locally, and deploy them paused through a reviewed plan."
+  short_description: "Propose, verify, alert on and maintain monitoring from a repository"
+  default_prompt: "Use the $waitcher skill to find this repository's most important user journey and silent failures. Check my existing monitors, limits and alert recipients, then propose the smallest useful set with the time to detect each failure. After I approve, verify it locally and show the deploy plan with who gets alerted. Ask me before sending a test alert or turning on a schedule, and finish with evidence and gaps."

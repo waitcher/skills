@@ -1,0 +1,14 @@
+{
+  "name": "waitcher",
+  "owner": {
+    "name": "Waitcher"
+  },
+  "description": "Waitcher's agent skill for monitoring as code with the waitcher CLI.",
+  "plugins": [
+    {
+      "name": "waitcher",
+      "source": "./",
+      "description": "Agent skill for deploying and diagnosing Waitcher monitors from a repository."
+    }
+  ]
+}

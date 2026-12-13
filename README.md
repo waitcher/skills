@@ -22,7 +22,20 @@ waitcher skill install --global    # ~/.claude/skills/waitcher and ~/.agents/ski
 waitcher skill install --path DIR  # only DIR/waitcher
 ```
 
-Then ask your agent: "Use the waitcher skill to set up monitoring for this repository: pick the critical journeys, try them locally, and deploy them paused through a reviewed plan." It starts with `waitcher doctor`, which checks the setup and prints the next commands. Signing in is `waitcher auth login`; a free account is enough for the examples below.
+Claude Code also supports the plugin. Install the CLI separately and choose one skill installation method.
+
+```sh
+claude plugin marketplace add waitcher/skills
+claude plugin install waitcher@waitcher
+```
+
+With CLI 0.2.49 or later, start in your repository with this prompt.
+
+```text
+Use the waitcher skill to find this repository's most important user journey and silent failures. Check my existing monitors, limits and alert recipients, then propose the smallest useful set with the time to detect each failure. After I approve, verify it locally and show the deploy plan with who gets alerted. Ask me before sending a test alert or turning on a schedule, and finish with evidence and gaps.
+```
+
+For an existing repository, ask the agent to review a pull request in `changes` mode, verify routing in `alerts` mode or investigate an `incident ID`. The [agent guide](https://waitcher.dev/docs/agents) covers the workflow. A free account is enough for the examples below.
 
 ## Examples
 
